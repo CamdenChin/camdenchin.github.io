@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noai, noimageai">
 <title>camden chin</title>
 <meta name="description" content="I build audiences for companies and write stories for myself.">
 <meta name="color-scheme" content="light">
@@ -207,13 +208,12 @@
 
     <h2 class="group">explainer carousel</h2>
     <p class="role">One of ten carousels explaining how perps work, cut for Instagram and TikTok.</p>
-    <div class="wall c6">
+    <div class="wall c5">
       <img src="assets/ads/ig-long-short-1.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 1: long or short? the two ways to trade a perp.">
       <img src="assets/ads/ig-long-short-2.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 2: long means you think it goes up.">
       <img src="assets/ads/ig-long-short-3.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 3: short means you think it goes down.">
       <img src="assets/ads/ig-long-short-4.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 4: same move, opposite results.">
       <img src="assets/ads/ig-long-short-5.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 5: every trade has two sides.">
-      <img src="assets/ads/ig-long-short-6.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 6: pick your side. trade the perp today on freeport.">
     </div>
 
     <h2 class="group">market news graphics</h2>
@@ -335,7 +335,7 @@
   var HW = [5, 8, 10, 11, 11, 10.5, 9.5, 8.5, 7, 5.5, 4.2, 3, 2.2, 1.6];
   var W = 0, H = 0, dpr = 1, pts = [], ang = Math.PI, vel = 40, spin = 0;
   var phase = 0, amp = 0.6, ampGoal = 1, freq = 2.4, mode = 'burst', modeEnd = 1.2, scare = 0;
-  var target = null, targetAt = 0, last = 0, t = 0, rocks = [], shown = [];
+  var target = null, targetAt = 0, last = 0, t = 0, rocks = [], shown = [], label = null;
 
   function bounds() {
     return { x0: 40, x1: Math.max(100, W - 40), y0: 40, y1: Math.max(100, H - 40) };
@@ -356,8 +356,11 @@
     var sig = nav.querySelector('.sig');
     if (sig) { var q = sig.getBoundingClientRect(); rocks.push({ x0: q.left - pad, y0: q.top - pad, x1: q.right + pad, y1: q.bottom + pad }); }
   }
+  // the recommendation label, while it is showing, is a rock too
+  function obstacles() { return label ? rocks.concat([label]) : rocks; }
   function blocked(x, y) {
-    for (var i = 0; i < rocks.length; i++) { var k = rocks[i]; if (x > k.x0 && x < k.x1 && y > k.y0 && y < k.y1) return true; }
+    var all = obstacles();
+    for (var i = 0; i < all.length; i++) { var k = all[i]; if (x > k.x0 && x < k.x1 && y > k.y0 && y < k.y1) return true; }
     return false;
   }
   function pick() {
@@ -411,8 +414,9 @@
     // steer toward the target, pushed away from any text nearby
     var dl = Math.sqrt(dx * dx + dy * dy) || 1, sx = dx / dl, sy = dy / dl, REACH = 70;
     var px = h.x + Math.cos(ang) * 30, py = h.y + Math.sin(ang) * 30;
-    for (var r = 0; r < rocks.length; r++) {
-      var k = rocks[r];
+    var all = obstacles();
+    for (var r = 0; r < all.length; r++) {
+      var k = all[r];
       var cx = Math.max(k.x0, Math.min(k.x1, px)), cy = Math.max(k.y0, Math.min(k.y1, py));
       var ox = px - cx, oy = py - cy, od = Math.sqrt(ox * ox + oy * oy);
       if (od >= REACH) continue;
@@ -533,37 +537,54 @@
     }
     return false;
   }
-  function recommend(x, y) {
+  function hideNote() {
+    if (note) note.classList.remove('on');
+    label = null;
+  }
+  function recommend() {
     if (!note || !PICKS.length) return;
     // one pick per calendar day (visitor's local date), walking through the list in order
     var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
     var p = PICKS[day % PICKS.length];
+    var date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
     note.textContent = '';
-    var verb = document.createElement('span'); verb.className = 'verb'; verb.textContent = "today's rec: ";
+    var verb = document.createElement('span'); verb.className = 'verb'; verb.textContent = "today's rec, " + date + ': ';
     note.appendChild(verb);
     note.appendChild(document.createTextNode(p.title + (p.by ? ', ' + p.by : '')));
     note.classList.add('on');
-    var w = note.offsetWidth, hh = note.offsetHeight;
-    note.style.left = Math.max(12, Math.min(W - w - 12, x + 18)) + 'px';
-    note.style.top = Math.max(12, Math.min(H - hh - 12, y - hh - 34)) + 'px';
+    // place it just clear of the fish's body: above it if there is room, otherwise below
+    var bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
+    shown.forEach(function (q) { bx0 = Math.min(bx0, q.x); by0 = Math.min(by0, q.y); bx1 = Math.max(bx1, q.x); by1 = Math.max(by1, q.y); });
+    var w = note.offsetWidth, hh = note.offsetHeight, gap = 34;
+    var top = by0 - gap - hh;
+    if (top < 12) top = by1 + gap;
+    var left = Math.max(12, Math.min(W - w - 12, (bx0 + bx1) / 2 - w / 2));
+    top = Math.max(12, Math.min(H - hh - 12, top));
+    note.style.left = left + 'px';
+    note.style.top = top + 'px';
+    var pad = 26;
+    label = { x0: left - pad, y0: top - pad, x1: left + w + pad, y1: top + hh + pad };
     clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () { note.classList.remove('on'); }, 7000);
+    noteTimer = setTimeout(hideNote, 7000);
   }
   document.addEventListener('click', function (e) {
     if (e.target.closest && e.target.closest('a')) return;
     if (!near(e.clientX, e.clientY)) return;
-    recommend(e.clientX, e.clientY);
+    recommend();
     if (still) return;
-    // and it darts off
+    // and it darts off, away from the label
     var h = pts[0], b = bounds();
-    target = { x: Math.min(b.x1, Math.max(b.x0, h.x + Math.cos(ang) * 320)), y: Math.min(b.y1, Math.max(b.y0, h.y + Math.sin(ang) * 320)) };
+    var lx = (label.x0 + label.x1) / 2, ly = (label.y0 + label.y1) / 2;
+    var ax = h.x - lx, ay = h.y - ly, al = Math.sqrt(ax * ax + ay * ay) || 1;
+    target = { x: Math.min(b.x1, Math.max(b.x0, h.x + ax / al * 320)), y: Math.min(b.y1, Math.max(b.y0, h.y + ay / al * 320)) };
+    if (blocked(target.x, target.y)) pick();
     targetAt = t; scare = 0.9; mode = 'burst'; modeEnd = t + 1;
   });
   document.addEventListener('pointermove', function (e) {
     document.documentElement.style.cursor = near(e.clientX, e.clientY) ? 'pointer' : '';
   }, { passive: true });
   window.addEventListener('hashchange', function () {
-    if (note) note.classList.remove('on');
+    hideNote();
     document.documentElement.style.cursor = '';
     setTimeout(survey, 0);
   });
