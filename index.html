@@ -290,6 +290,11 @@
    its speed allows and bends into turns. it roams the whole window but steers around the text.
    click it for today's recommendation: one entry of the PICKS list below per day, in order. */
 (function () {
+  // dated picks, added every week by a scheduled task. a date here wins over the rotation below.
+  // format: 'YYYY-MM-DD': { kind: 'book' | 'movie' | 'play' | 'musical', title: '...', by: '...' },
+  var DATED = {
+    // DATED-END
+  };
   var PICKS = [
     // kind: 'book' | 'movie' | 'play' | 'musical'. one per day, in this order.
     { kind: 'movie', title: "casablanca", by: "1942" },
@@ -542,9 +547,10 @@
   }
   function recommend() {
     if (!note || !PICKS.length) return;
-    // one pick per calendar day (visitor's local date), walking through the list in order
+    // one pick per calendar day (visitor's local date): a dated pick if there is one, else the rotation
     var now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
-    var p = PICKS[day % PICKS.length];
+    var key = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var p = DATED[key] || PICKS[day % PICKS.length];
     var date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toLowerCase();
     note.textContent = '';
     var verb = document.createElement('span'); verb.className = 'verb'; verb.textContent = "today's rec, " + date + ': ';
