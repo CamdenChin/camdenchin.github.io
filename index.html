@@ -51,6 +51,7 @@
   .group p { margin:0; color:var(--mute); font-size:13px; }
   .wall { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; align-items:start; }
   .wall img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:top; background:#f4f4f4; cursor:zoom-in; }
+  .wall img.fit { object-fit:contain; background:#fafaf7; }
   .wall img:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
   #lb { border:0; padding:0; margin:0; width:100vw; height:100vh; max-width:none; max-height:none; background:rgba(255,255,255,.97); }
   #lb::backdrop { background:rgba(255,255,255,.97); }
@@ -172,6 +173,18 @@
 
   <article class="case gallery" id="static-ads" tabindex="-1">
     <a class="back" href="#">back</a>
+    <header class="group">
+      <h2>freeport ads</h2>
+      <p>The Meta ads program I built from scratch: 4,000 new users at a $13 average CPA.</p>
+    </header>
+    <div class="wall">
+      <img data-cap="Meta ad for Freeport: Slide to 50x" src="assets/ads/ad-slide.jpg?v=d9e85e39" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: slide to 50x. a phone with the leverage slider set to 50x, on orange.">
+      <img data-cap="Meta ad for Freeport: Breakup with your broker" src="assets/ads/ad-breakup.jpg?v=766f58b4" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: an imessage breakup with 'my broker'. it's not you, it's your 1x leverage.">
+      <img data-cap="Meta ad for Freeport: Brittany texts" src="assets/ads/ad-brittany.jpg?v=ce4d1286" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: a 2am imessage thread that ends with 'freeport has 50x leverage now'.">
+      <img data-cap="Meta ad for Freeport: Freeport gives you up to 50x leverage" src="assets/ads/ad-gives.jpg?v=7857ede0" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: freeport gives you up to 50x leverage, beside a phone, on orange.">
+      <img class="fit" data-cap="Meta ad for Freeport: Party meme" src="assets/ads/ad-party.jpg?v=90573cd2" width="1080" height="1080" loading="lazy" decoding="async" alt="freeport ad: a hand-drawn party meme. 'they don't know they can use 50x leverage on freeport.'">
+      <img data-cap="Meta ad for Freeport: S&P 500 at 50x leverage now" src="assets/ads/ad-xpost.jpg?v=4ade505c" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad styled as an x post: s&p 500 at 50x leverage now.">
+    </div>
     <header class="group">
       <h2>freeport social graphics</h2>
       <p>Posts I designed for Freeport's X and LinkedIn, October 2026.</p>
