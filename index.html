@@ -453,6 +453,10 @@
         if (eM === eL) h.x = k2.x0; else if (eM === eR) h.x = k2.x1; else if (eM === eT) h.y = k2.y0; else h.y = k2.y1;
       }
     }
+    // and it never leaves the window: a fish squeezed between text and the edge slides along
+    // the glass instead of drifting off screen
+    if (h.x < 8) h.x = 8; else if (h.x > W - 8) h.x = W - 8;
+    if (h.y < 8) h.y = 8; else if (h.y > H - 8) h.y = H - 8;
     for (var i = 1; i < N; i++) {
       var a = pts[i - 1], p = pts[i], ex = p.x - a.x, ey = p.y - a.y, d = Math.sqrt(ex * ex + ey * ey) || 1;
       p.x = a.x + ex / d * SEG; p.y = a.y + ey / d * SEG;
