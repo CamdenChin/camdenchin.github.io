@@ -50,6 +50,7 @@
   .group { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; row-gap:2px; margin:56px 0 16px; }
   .group p { margin:0; color:var(--mute); font-size:13px; }
   .wall { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; align-items:start; }
+  .wall + .wall { margin-top:12px; }
   .wall img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:top; background:#f4f4f4; cursor:zoom-in; }
   .wall.sq img { aspect-ratio:1/1; }
   .wall img:focus-visible { outline:2px solid var(--fg); outline-offset:3px; }
@@ -174,14 +175,14 @@
   <article class="case gallery" id="static-ads" tabindex="-1">
     <a class="back" href="#">back</a>
     <header class="group">
-      <h2>freeport ads</h2>
-      <p>The Meta ads program I built from scratch: 4,000 new users at a $13 average CPA.</p>
+      <h2>freeport</h2>
+      <p>Meta ads and social posts. I built the Meta ads program from scratch: 4,000 new users at a $13 average CPA.</p>
     </header>
-    <div class="wall sq">
-      <img data-cap="Meta ad for Freeport: It's 3am. Markets are open." src="assets/ads/ad-3am.jpg?v=c9b467e2" width="1080" height="1080" loading="lazy" decoding="async" alt="freeport ad: it's 3am. markets are open. a crescent moon beside a phone showing the markets list.">
-      <img data-cap="Meta ad for Freeport: Slide to 50x" src="assets/ads/ad-slide.jpg?v=79011553" width="1080" height="1080" loading="lazy" decoding="async" alt="freeport ad: slide to 50x. a phone with the leverage slider set to 50x, on orange.">
-      <img data-cap="Meta ad for Freeport: 50x Leverage." src="assets/ads/ad-50x-black.jpg?v=f0789c94" width="1080" height="1080" loading="lazy" decoding="async" alt="freeport ad: 50x leverage, in orange on black, beside the leverage slider.">
-      <img data-cap="Meta ad for Freeport: Trade 24/7 on Freeport" src="assets/ads/ad-247.jpg?v=9b560030" width="1080" height="1080" loading="lazy" decoding="async" alt="freeport ad: trade 24/7 on freeport. 10,000+ downloads, a phone clock reading 3:14 am, on red.">
+    <div class="wall">
+      <img data-cap="LinkedIn post for Freeport: There's a lot of power in your pocket" src="assets/ads/fp-rock.jpg?v=1d49c4f1" width="882" height="1104" loading="lazy" decoding="async" alt="freeport linkedin post: there's a lot of power in your pocket. a phone set to 50x leverage leaning against a giant rock.">
+      <img data-cap="X post for Freeport: Trade around the clock" src="assets/freeport-ad-clock.jpg?v=43ca66c2" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport x post: trade around the clock. isometric candlesticks arranged as a clock face.">
+      <img data-cap="Meta ad for Freeport: Slide to 50x" src="assets/ads/ad-slide.jpg?v=d9e85e39" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: slide to 50x. a phone with the leverage slider set to 50x, on orange.">
+      <img data-cap="X post for Freeport: Alphabet earnings call today at 4:30 PM ET" src="assets/ads/fp-alphabet.jpg?v=bf0c5769" width="364" height="460" loading="lazy" decoding="async" alt="freeport x post: alphabet earnings call today at 4:30 pm et, with an isometric google g.">
     </div>
     <header class="group">
       <h2>ag1 spec ads</h2>
@@ -196,7 +197,7 @@
     </div>
     <header class="group">
       <h2>app store screenshots</h2>
-      <p>Part of Freeport's App Store listing.</p>
+      <p>Freeport's App Store listing, in dark and light mode.</p>
     </header>
     <div class="wall">
       <img data-cap="App Store screenshot 1 of 5: Access global markets, 24/7" src="assets/ads/as-dark-1.jpg?v=224ad39a" width="540" height="1171" loading="lazy" decoding="async" alt="app store screenshot: access global markets, 24/7.">
@@ -204,6 +205,13 @@
       <img data-cap="App Store screenshot 3 of 5: Trade Anthropic" src="assets/ads/as-dark-3.jpg?v=11e5cb2d" width="540" height="1171" loading="lazy" decoding="async" alt="app store screenshot: trade anthropic.">
       <img data-cap="App Store screenshot 4 of 5: Read expert opinions" src="assets/ads/as-dark-5.jpg?v=b8ad5203" width="540" height="1171" loading="lazy" decoding="async" alt="app store screenshot: read expert opinions.">
       <img data-cap="App Store screenshot 5 of 5: Follow top traders" src="assets/ads/as-dark-6.jpg?v=9dd59a73" width="540" height="1171" loading="lazy" decoding="async" alt="app store screenshot: follow top traders.">
+    </div>
+    <div class="wall">
+      <img data-cap="App Store screenshot, light mode: Access global markets, 24/7" src="assets/ads/as-light-1.jpg?v=37a0b61b" width="540" height="1169" loading="lazy" decoding="async" alt="app store screenshot, light mode: access global markets, 24/7.">
+      <img data-cap="App Store screenshot, light mode: Trade with up to 50x leverage" src="assets/ads/as-light-2.jpg?v=bdfe0127" width="540" height="1169" loading="lazy" decoding="async" alt="app store screenshot, light mode: trade with up to 50x leverage.">
+      <img data-cap="App Store screenshot, light mode: Trade Anthropic and OpenAI" src="assets/ads/as-light-3.jpg?v=9aefc9e6" width="540" height="1169" loading="lazy" decoding="async" alt="app store screenshot, light mode: trade anthropic and openai.">
+      <img data-cap="App Store screenshot, light mode: Read expert opinions" src="assets/ads/as-light-4.jpg?v=70f2a6af" width="540" height="1169" loading="lazy" decoding="async" alt="app store screenshot, light mode: read expert opinions.">
+      <img data-cap="App Store screenshot, light mode: Follow top traders" src="assets/ads/as-light-5.jpg?v=148d7527" width="540" height="1169" loading="lazy" decoding="async" alt="app store screenshot, light mode: follow top traders.">
     </div>
     <p class="fine">Work made for Freeport belongs to Freeport Markets and is watermarked as a portfolio sample.</p>
   </article>
