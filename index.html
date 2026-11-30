@@ -557,14 +557,51 @@
     note.appendChild(verb);
     note.appendChild(document.createTextNode(p.title + (p.by ? ', ' + p.by : '')));
     note.classList.add('on');
-    // place it just clear of the fish's body: above it if there is room, otherwise below
+    // place it clear of the fish and the page text: try the four sides of the fish (above
+    // first); when every side lands on text - easy on a phone - sweep the screen for the
+    // nearest free spot, and if there is none, take the spot covering the fewest words
     var bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
     shown.forEach(function (q) { bx0 = Math.min(bx0, q.x); by0 = Math.min(by0, q.y); bx1 = Math.max(bx1, q.x); by1 = Math.max(by1, q.y); });
     var w = note.offsetWidth, hh = note.offsetHeight, gap = 34;
-    var top = by0 - gap - hh;
-    if (top < 12) top = by1 + gap;
-    var left = Math.max(12, Math.min(W - w - 12, (bx0 + bx1) / 2 - w / 2));
-    top = Math.max(12, Math.min(H - hh - 12, top));
+    var cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
+    function cl(l) { return Math.max(12, Math.min(W - w - 12, l)); }
+    function ct(tp) { return Math.max(12, Math.min(H - hh - 12, tp)); }
+    function textUnder(l, tp) {
+      var a = 0;
+      for (var i = 0; i < rocks.length; i++) {
+        var k = rocks[i];
+        var ox = Math.min(l + w, k.x1) - Math.max(l, k.x0);
+        var oy = Math.min(tp + hh, k.y1) - Math.max(tp, k.y0);
+        if (ox > 0 && oy > 0) a += ox * oy;
+      }
+      return a;
+    }
+    var left = 12, top = 12, minText = -1, free = false;
+    function consider(l, tp) {
+      l = cl(l); tp = ct(tp);
+      var a = textUnder(l, tp);
+      if (minText < 0 || a < minText) { minText = a; left = l; top = tp; }
+      return a === 0;
+    }
+    var spots = [
+      [cx - w / 2, by0 - gap - hh],
+      [cx - w / 2, by1 + gap],
+      [bx1 + 20, cy - hh / 2],
+      [bx0 - w - 20, cy - hh / 2]
+    ];
+    for (var s = 0; s < spots.length && !free; s++) free = consider(spots[s][0], spots[s][1]);
+    if (!free) {
+      var nearD = 1e18;
+      for (var gy = 12; gy <= H - hh - 12; gy += 20) {
+        for (var gx = 12; gx <= W - w - 12; gx += 20) {
+          var a2 = textUnder(gx, gy);
+          if (a2 === 0) {
+            var dx = gx + w / 2 - cx, dy = gy + hh / 2 - cy, d = dx * dx + dy * dy;
+            if (d < nearD) { nearD = d; left = gx; top = gy; free = true; }
+          } else if (!free && a2 < minText) { minText = a2; left = gx; top = gy; }
+        }
+      }
+    }
     note.style.left = left + 'px';
     note.style.top = top + 'px';
     var pad = 26;
@@ -593,6 +630,14 @@
     document.documentElement.style.cursor = '';
     setTimeout(survey, 0);
   });
+  // the home view scrolls on a phone, which moves the text: re-survey it and drop the label
+  var surveyTick = false;
+  window.addEventListener('scroll', function () {
+    hideNote();
+    if (surveyTick) return;
+    surveyTick = true;
+    setTimeout(function () { surveyTick = false; survey(); }, 120);
+  }, { passive: true });
 
   function frame(now) {
     var dt = Math.min((now - last) / 1000 || 0, 0.05); last = now;
