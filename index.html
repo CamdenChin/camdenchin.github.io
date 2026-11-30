@@ -77,9 +77,9 @@
   .pieces .d { display:block; color:var(--mute); font-size:13px; }
   .pieces a:hover { text-decoration:none; }
   .pieces a:hover .t { text-decoration:underline; text-underline-offset:3px; }
-  #koi { position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+  #koi { position:fixed; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
   body.open #koi { display:none; }
-  #rec { position:fixed; left:0; top:0; max-width:260px; padding:4px 8px; background:var(--bg); font-size:13px;
+  #rec { position:fixed; left:0; top:0; z-index:3; max-width:260px; padding:4px 8px; background:var(--bg); font-size:13px;
     opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; pointer-events:none; }
   #rec.on { opacity:1; visibility:visible; }
   #rec .verb { color:var(--mute); }
@@ -443,6 +443,16 @@
     var yaw = Math.sin(phase) * 0.06 * amp;
     h.x += Math.cos(ang + yaw) * vel * dt;
     h.y += Math.sin(ang + yaw) * vel * dt;
+    // hard rule: the fish never crosses page text or the label - if a turn would carry the head
+    // into one, it slides along the edge instead of going under (or over) the words
+    for (var r2 = 0; r2 < all.length; r2++) {
+      var k2 = all[r2];
+      if (h.x > k2.x0 && h.x < k2.x1 && h.y > k2.y0 && h.y < k2.y1) {
+        var eL = h.x - k2.x0, eR = k2.x1 - h.x, eT = h.y - k2.y0, eB = k2.y1 - h.y;
+        var eM = Math.min(eL, eR, eT, eB);
+        if (eM === eL) h.x = k2.x0; else if (eM === eR) h.x = k2.x1; else if (eM === eT) h.y = k2.y0; else h.y = k2.y1;
+      }
+    }
     for (var i = 1; i < N; i++) {
       var a = pts[i - 1], p = pts[i], ex = p.x - a.x, ey = p.y - a.y, d = Math.sqrt(ex * ex + ey * ey) || 1;
       p.x = a.x + ex / d * SEG; p.y = a.y + ey / d * SEG;
@@ -566,6 +576,9 @@
     var cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2;
     function cl(l) { return Math.max(12, Math.min(W - w - 12, l)); }
     function ct(tp) { return Math.max(12, Math.min(H - hh - 12, tp)); }
+    // the fish itself is the one thing the label must never cover: its box, padded,
+    // counts far heavier than text so any crowded-screen fallback still keeps off the fish
+    var fbox = { x0: bx0 - 30, y0: by0 - 30, x1: bx1 + 30, y1: by1 + 30 };
     function textUnder(l, tp) {
       var a = 0;
       for (var i = 0; i < rocks.length; i++) {
@@ -574,6 +587,9 @@
         var oy = Math.min(tp + hh, k.y1) - Math.max(tp, k.y0);
         if (ox > 0 && oy > 0) a += ox * oy;
       }
+      var fx = Math.min(l + w, fbox.x1) - Math.max(l, fbox.x0);
+      var fy = Math.min(tp + hh, fbox.y1) - Math.max(tp, fbox.y0);
+      if (fx > 0 && fy > 0) a += fx * fy * 1000;
       return a;
     }
     var left = 12, top = 12, minText = -1, free = false;
