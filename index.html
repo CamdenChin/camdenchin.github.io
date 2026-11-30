@@ -48,6 +48,18 @@
   .media.pair.ads { margin-top:40px; }
   .media.pair.ads img { aspect-ratio:4/5; }
   .role.note { max-width:560px; margin:16px 0 0; }
+  .group { font-size:15px; font-weight:400; margin:56px 0 8px; }
+  .group + .role { max-width:560px; }
+  .wall { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:start; }
+  .wall + .wall { margin-top:16px; }
+  .wall.c1 { grid-template-columns:1fr; max-width:640px; }
+  .wall.c2 { grid-template-columns:repeat(2,1fr); }
+  .wall.c4 { grid-template-columns:repeat(4,1fr); }
+  .wall.c5 { grid-template-columns:repeat(5,1fr); }
+  .wall.c6 { grid-template-columns:repeat(6,1fr); gap:10px; }
+  .wall img { display:block; width:100%; height:auto; background:#f4f4f4; }
+  .wall.r45 img { aspect-ratio:4/5; object-fit:cover; }
+  .wall img.fit { object-fit:contain; background:#fdfdfd; }
   .story { max-width:560px; margin:40px 0 0; }
   .story p { margin:0 0 20px; }
   .role { color:var(--mute); font-size:13px; margin:0 0 20px; }
@@ -69,6 +81,9 @@
     body.open .index { display:none; }
     body:not(.open) .stage { display:none; }
     .media.pair, .reads { grid-template-columns:1fr; }
+    .wall, .wall.c4, .wall.c5 { grid-template-columns:1fr 1fr; gap:12px; }
+    .wall.c6 { grid-template-columns:repeat(3,1fr); gap:8px; }
+    .wall.c2, .wall.c1 { grid-template-columns:1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
@@ -94,6 +109,7 @@
   <ul>
     <li><a href="#freeport-markets">freeport markets</a></li>
     <li><a href="#comfort-food">comfort food</a></li>
+    <li><a href="#static-ads">static ads</a></li>
   </ul>
 
   <div class="label">writing</div>
@@ -151,6 +167,62 @@
         <a href="https://www.tiktok.com/@comfortfood_pod/video/7336361655376284959" target="_blank" rel="noopener">the jojo siwa clip</a> ·
         <a href="https://www.youtube.com/@ComfortFoodPodcast" target="_blank" rel="noopener">youtube</a>
       </div>
+    </div>
+  </article>
+
+  <article class="case" id="static-ads" tabindex="-1">
+    <a class="back" href="#">back</a>
+    <div class="story" style="margin-top:0">
+      <p>A few static ads and social posts I've designed. Everything made for Freeport belongs to Freeport Markets and is watermarked as a portfolio sample.</p>
+    </div>
+
+    <h2 class="group">ag1 spec ads</h2>
+    <p class="role">Five spec ads for AG1, November 2026, each with its own concept, one of them a lifestyle ad. Not commissioned by or affiliated with AG1.</p>
+    <div class="wall c3">
+      <img src="assets/ads/ag1-do-less.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="ag1 spec ad: do less at breakfast. a bottle of ag1 balanced on a cluttered breakfast counter.">
+      <img src="assets/ads/ag1-start-your-day.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="ag1 spec ad: start your day here. a hand holding a bottle of ag1 against a blue sky.">
+      <img src="assets/ads/ag1-first-serve.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="ag1 spec ad: first serve of the day. a bottle and pouch of ag1 on a tennis court.">
+      <img src="assets/ads/ag1-drink-your-vitamins.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="ag1 spec ad, lifestyle: go drink your vitamins. a runner holding a bottle of ag1.">
+      <img src="assets/ads/ag1-one-and-done.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="ag1 spec ad: one and done. a bottle of ag1 with callouts for multivitamin, probiotic and greens.">
+    </div>
+
+    <h2 class="group">freeport paid ads</h2>
+    <p class="role">Paid ad creatives for Freeport (YC F25), a perpetual-futures trading app, October to November 2026. I built the ad design system as code: a Python generator that renders each ad from a headline, a text line and an app screen, with shared type and layout rules.</p>
+    <div class="wall c3 r45">
+      <img src="assets/ads/fp-bitcoin-perps.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="freeport ad: bitcoin perps are here on freeport, over a phone showing the bitcoin chart.">
+      <img src="assets/ads/fp-fed-rate.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: fed rate decision at 2 pm et, with an isometric line drawing of a podium.">
+      <img src="assets/ads/fp-stacks-up.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="freeport ad: see how it stacks up. sk hynix perps, tradable 24/7, with an isometric stack of memory chips.">
+    </div>
+
+    <h2 class="group">app store screenshots</h2>
+    <p class="role">A screenshot set for Freeport's App Store listing.</p>
+    <div class="wall c6">
+      <img src="assets/ads/as-dark-1.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: access global markets, 24/7.">
+      <img src="assets/ads/as-dark-2.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: trade with up to 50x leverage.">
+      <img src="assets/ads/as-dark-3.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: trade anthropic.">
+      <img src="assets/ads/as-dark-4.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: ...and openai.">
+      <img src="assets/ads/as-dark-5.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: catch breaking news.">
+      <img src="assets/ads/as-dark-6.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="app store screenshot: copy top traders.">
+    </div>
+
+    <h2 class="group">explainer carousel</h2>
+    <p class="role">One of ten carousels explaining how perps work, cut for Instagram and TikTok.</p>
+    <div class="wall c6">
+      <img src="assets/ads/ig-long-short-1.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 1: long or short? the two ways to trade a perp.">
+      <img src="assets/ads/ig-long-short-2.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 2: long means you think it goes up.">
+      <img src="assets/ads/ig-long-short-3.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 3: short means you think it goes down.">
+      <img src="assets/ads/ig-long-short-4.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 4: same move, opposite results.">
+      <img src="assets/ads/ig-long-short-5.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 5: every trade has two sides.">
+      <img src="assets/ads/ig-long-short-6.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="long or short carousel, slide 6: pick your side. trade the perp today on freeport.">
+    </div>
+
+    <h2 class="group">market news graphics</h2>
+    <p class="role">Posts generated by the automated market-news pipeline I built.</p>
+    <div class="wall c4">
+      <img src="assets/ads/news-overview-01.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="news graphic: intel drops 23.7% in 24 hours.">
+      <img src="assets/ads/news-mcap-04.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="news graphic: apple moves ahead of nvidia.">
+      <img src="assets/ads/news-level-08.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="news graphic: wti crude tops $104.">
+      <img src="assets/ads/news-native-13.jpg" width="1080" height="1080" loading="lazy" decoding="async" alt="news graphic: funding on the xrp perp turns negative.">
     </div>
   </article>
 
