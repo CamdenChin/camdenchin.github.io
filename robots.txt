@@ -47,3 +47,4 @@ Disallow: /
 
 User-agent: *
 Allow: /
+Sitemap: https://camdenchin.com/sitemap.xml
