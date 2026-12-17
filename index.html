@@ -64,6 +64,9 @@
   .media.pair > * + * { margin-top:0; }
   .media.pair img { height:auto; aspect-ratio:1/1; object-fit:cover; }
   .gallery .back { margin-bottom:8px; }
+  #freebuff .group { margin-top:28px; }
+  #freebuff .wall { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  #freebuff .fine { margin-top:24px; }
   .group { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; row-gap:2px; margin:56px 0 16px; }
   .group p { margin:0; color:var(--mute); font-size:13px; }
   .wall { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; align-items:start; }
@@ -109,6 +112,7 @@
     .media.pair { grid-template-columns:1fr; }
     .wall, .wall.six { grid-template-columns:repeat(3,1fr); gap:8px; }
     .group { margin-top:44px; }
+    #freebuff .wall { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
@@ -132,6 +136,7 @@
 
   <div class="label">work</div>
   <ul>
+    <li><a href="#freebuff">freebuff</a></li>
     <li><a href="#freeport-markets">freeport markets</a></li>
     <li><a href="#comfort-food">comfort food</a></li>
     <li><a href="#static-ads">static ads</a></li>
@@ -156,6 +161,23 @@
 </nav>
 
 <main class="stage">
+
+  <article class="case gallery" id="freebuff" tabindex="-1">
+    <a class="back" href="#">back</a>
+    <header class="group">
+      <h2>freebuff</h2>
+      <p>I made these Meta ads for Freebuff, a free coding agent, from scratch in Midjourney.</p>
+    </header>
+    <div class="wall">
+      <img data-cap="Meta ad for Freebuff: Who's fixing this bug? Me. For free." src="assets/ads/fb-whos-fixing-bug.jpg?v=323b0141" width="1080" height="1350" decoding="async" alt="freebuff ad on blue: a chat bubble asks who's fixing this bug, buffy answers me, for free, over a close-up of buffy's determined face.">
+      <img data-cap="Meta ad for Freebuff: The free premium coding agent." src="assets/ads/fb-free-premium-medal.jpg?v=8a076fa1" width="1080" height="1350" decoding="async" alt="freebuff ad on orange: the free premium coding agent. buffy jumps with a $0 medal and a trophy.">
+      <img data-cap="Meta ad for Freebuff: In memoriam. The monthly AI bill." src="assets/ads/fb-in-memoriam.jpg?v=86ed1a57" width="1080" height="1350" decoding="async" alt="freebuff ad on black: in memoriam, the monthly ai bill, in large type.">
+      <img data-cap="Meta ad for Freebuff: Meet your next super-model." src="assets/ads/fb-super-model.jpg?v=320bfe85" width="1080" height="1350" decoding="async" alt="freebuff ad on violet: meet your next super-model. a close-up of buffy in sunglasses.">
+      <img data-cap="Meta ad for Freebuff: So easy grandma can use it." src="assets/ads/fb-grandma.jpg?v=50a60173" width="1080" height="1350" decoding="async" alt="freebuff ad on white: so easy grandma can use it. join 1,000,000+ users coding on freebuff. buffy winks over a laptop and phone running the app.">
+      <img data-cap="Meta ad for Freebuff: Free trial. Free agent." src="assets/ads/fb-free-trial.jpg?v=ef43df64" width="1080" height="1350" decoding="async" alt="freebuff ad on green: free trial crossed out, free agent. premium ai, $0 a month.">
+    </div>
+    <p class="fine">Work belongs to Freebuff and is watermarked as a portfolio sample.</p>
+  </article>
 
   <article class="case" id="freeport-markets" tabindex="-1">
     <a class="back" href="#">back</a>
@@ -221,18 +243,6 @@
       <img data-cap="Bland spec ad: Don't leave your customers on hold" src="assets/ads/bland-on-hold.jpg?v=66d86460" width="1080" height="1350" decoding="async" alt="bland spec ad: don't leave your customers on hold. red headline framed by black phone handsets and tangled cords on white.">
     </div>
     <header class="group">
-      <h2>freebuff</h2>
-      <p>Meta ads for a free coding agent. My first A/B batch: 110 coding activations at about $20 each in three days.</p>
-    </header>
-    <div class="wall six">
-      <img data-cap="Meta ad for Freebuff: Who's fixing this bug? Me. For free." src="assets/ads/fb-whos-fixing-bug.jpg?v=323b0141" width="1080" height="1350" decoding="async" alt="freebuff ad on blue: a chat bubble asks who's fixing this bug, buffy answers me, for free, over a close-up of buffy's determined face.">
-      <img data-cap="Meta ad for Freebuff: The free premium coding agent." src="assets/ads/fb-free-premium-medal.jpg?v=8a076fa1" width="1080" height="1350" decoding="async" alt="freebuff ad on orange: the free premium coding agent. buffy jumps with a $0 medal and a trophy.">
-      <img data-cap="Meta ad for Freebuff: In memoriam. The monthly AI bill." src="assets/ads/fb-in-memoriam.jpg?v=86ed1a57" width="1080" height="1350" decoding="async" alt="freebuff ad on black: in memoriam, the monthly ai bill, in large type.">
-      <img data-cap="Meta ad for Freebuff: Meet your next super-model." src="assets/ads/fb-super-model.jpg?v=320bfe85" width="1080" height="1350" decoding="async" alt="freebuff ad on violet: meet your next super-model. a close-up of buffy in sunglasses.">
-      <img data-cap="Meta ad for Freebuff: So easy grandma can use it." src="assets/ads/fb-grandma.jpg?v=50a60173" width="1080" height="1350" decoding="async" alt="freebuff ad on white: so easy grandma can use it. join 1,000,000+ users coding on freebuff. buffy winks over a laptop and phone running the app.">
-      <img data-cap="Meta ad for Freebuff: Free trial. Free agent." src="assets/ads/fb-free-trial.jpg?v=ef43df64" width="1080" height="1350" decoding="async" alt="freebuff ad on green: free trial crossed out, free agent. premium ai, $0 a month.">
-    </div>
-    <header class="group">
       <h2>app store screenshots</h2>
       <p>Freeport's App Store listing, in dark and light mode.</p>
     </header>
@@ -250,7 +260,7 @@
       <img data-cap="App Store screenshot, light mode: Read expert opinions" src="assets/ads/as-light-4.jpg?v=70f2a6af" width="540" height="1169" decoding="async" alt="app store screenshot, light mode: read expert opinions.">
       <img data-cap="App Store screenshot, light mode: Follow top traders" src="assets/ads/as-light-5.jpg?v=148d7527" width="540" height="1169" decoding="async" alt="app store screenshot, light mode: follow top traders.">
     </div>
-    <p class="fine">Work made for Freeport and Freebuff belongs to Freeport Markets and Freebuff respectively, and is watermarked as a portfolio sample.</p>
+    <p class="fine">Work made for Freeport belongs to Freeport Markets and is watermarked as a portfolio sample.</p>
   </article>
 
   <article class="case" id="substack" tabindex="-1">
@@ -729,17 +739,23 @@
   var lb = document.getElementById('lb');
   if (!lb || !lb.showModal) return;
   var big = lb.querySelector('img'), cap = lb.querySelector('.cap');
-  var tiles = Array.prototype.slice.call(document.querySelectorAll('.wall img')), at = 0, opener = null;
+  var tiles = [], at = 0, opener = null;
   function show(i) {
     at = (i + tiles.length) % tiles.length;
     var t = tiles[at];
     big.src = t.currentSrc || t.src; big.alt = t.alt; cap.textContent = t.getAttribute('data-cap') || t.alt;
   }
-  function open(i) { opener = tiles[i]; show(i); lb.showModal(); lb.querySelector('.close').focus(); }
-  tiles.forEach(function (t, i) {
+  function open(t) {
+    opener = t;
+    tiles = Array.prototype.slice.call(t.closest('.case').querySelectorAll('.wall img'));
+    show(tiles.indexOf(t));
+    lb.showModal();
+    lb.querySelector('.close').focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.wall img'), function (t) {
     t.tabIndex = 0; t.setAttribute('role', 'button');
-    t.addEventListener('click', function () { open(i); });
-    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+    t.addEventListener('click', function () { open(t); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(t); } });
   });
   lb.querySelector('.close').addEventListener('click', function () { lb.close(); });
   lb.querySelector('.prev').addEventListener('click', function () { show(at - 1); });
