@@ -64,7 +64,6 @@
   .media.pair > * + * { margin-top:0; }
   .media.pair img { height:auto; aspect-ratio:1/1; object-fit:cover; }
   .gallery .back { margin-bottom:8px; }
-  .wall.freebuff-wall { grid-template-columns:repeat(3, minmax(0, 1fr)); }
   .group { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:14px; row-gap:2px; margin:56px 0 16px; }
   .group p { margin:0; color:var(--mute); font-size:13px; }
   .wall { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; align-items:start; }
@@ -110,7 +109,6 @@
     .media.pair { grid-template-columns:1fr; }
     .wall, .wall.six { grid-template-columns:repeat(3,1fr); gap:8px; }
     .group { margin-top:44px; }
-    .wall.freebuff-wall { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
@@ -134,8 +132,8 @@
 
   <div class="label">work</div>
   <ul>
-    <li><a href="#freebuff">freebuff</a></li>
     <li><a href="#freeport-markets">freeport markets</a></li>
+    <li><a href="#freebuff">freebuff</a></li>
     <li><a href="#comfort-food">comfort food</a></li>
     <li><a href="#static-ads">static ads</a></li>
   </ul>
@@ -162,8 +160,11 @@
 
   <article class="case" id="freebuff" tabindex="-1">
     <a class="back" href="#">back</a>
-    <h2>freebuff</h2>
+    <div class="media">
+      <img src="https://freebuff.com/landing/demo-desktop.png" width="1980" height="1286" decoding="async" alt="Freebuff Desktop showing a coding project, chat and publishing controls">
+    </div>
     <div class="story">
+      <h2 class="role">freebuff</h2>
       <p>Freebuff is a free AI coding agent that helps people write code, fix bugs, and build software without a monthly subscription.</p>
       <p>I created Meta ads for Freebuff from scratch in Midjourney, focusing on making AI coding feel accessible.</p>
       <div class="links"><a href="#static-ads">the ads</a></div>
@@ -209,7 +210,7 @@
       <h2>freebuff</h2>
       <p>Meta ads made from scratch in Midjourney.</p>
     </header>
-    <div class="wall freebuff-wall">
+    <div class="wall">
       <img data-cap="Meta ad for Freebuff: Who's fixing this bug? Me. For free." src="assets/ads/fb-whos-fixing-bug.jpg?v=323b0141" width="1080" height="1350" decoding="async" alt="freebuff ad on blue: a chat bubble asks who's fixing this bug, buffy answers me, for free, over a close-up of buffy's determined face.">
       <img data-cap="Meta ad for Freebuff: The free premium coding agent." src="assets/ads/fb-free-premium-medal.jpg?v=8a076fa1" width="1080" height="1350" decoding="async" alt="freebuff ad on orange: the free premium coding agent. buffy jumps with a $0 medal and a trophy.">
       <img data-cap="Meta ad for Freebuff: In memoriam. The monthly AI bill." src="assets/ads/fb-in-memoriam.jpg?v=86ed1a57" width="1080" height="1350" decoding="async" alt="freebuff ad on black: in memoriam, the monthly ai bill, in large type.">
