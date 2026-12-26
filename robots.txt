@@ -1,48 +1,64 @@
-# Search engines are welcome. AI training and scraping crawlers are not.
+# Search engines are welcome. AI training and scraping crawlers are not,
+# except for /llms.txt, which is written for them.
 
 User-agent: GPTBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: ClaudeBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: anthropic-ai
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Google-Extended
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Applebot-Extended
+Allow: /llms.txt
 Disallow: /
 
 User-agent: CCBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: PerplexityBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Bytespider
+Allow: /llms.txt
 Disallow: /
 
 User-agent: meta-externalagent
+Allow: /llms.txt
 Disallow: /
 
 User-agent: FacebookBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: cohere-ai
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Diffbot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: ImagesiftBot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Omgilibot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: Timpibot
+Allow: /llms.txt
 Disallow: /
 
 User-agent: *
